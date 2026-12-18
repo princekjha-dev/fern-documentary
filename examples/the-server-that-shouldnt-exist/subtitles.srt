@@ -1,0 +1,55 @@
+1
+00:00:00,402 --> 00:00:05,545
+At 2:14 a.m., a silent alert triggered inside a municipal transit office.
+
+2
+00:00:05,946 --> 00:00:09,504
+An unknown machine had just come online inside a sealed basement.
+
+3
+00:00:09,905 --> 00:00:13,870
+According to every city blueprint, that room had been empty for seven years.
+
+4
+00:00:14,852 --> 00:00:20,123
+Beneath the main concourse, an engineer followed an unlabeled fiber line into Sublevel B2.
+
+5
+00:00:20,525 --> 00:00:27,446
+Rack fourteen was drawing four kilowatts of power and routing 14,280 encrypted packets every hour.
+
+6
+00:00:27,848 --> 00:00:32,841
+Official maintenance ledgers listed zero active servers, yet the hardware was running hot.
+
+7
+00:00:33,823 --> 00:00:40,059
+Lease records pointed to a single contractor hired during the 2019 station retrofit: Marcus Hale.
+
+8
+00:00:40,461 --> 00:00:46,268
+Packet headers revealed traffic jumping from his terminal through an internal proxy straight to an unregistered node.
+
+9
+00:00:46,670 --> 00:00:52,155
+Every intercepted credential resolved to one local address: relay-409.local.
+
+10
+00:00:52,557 --> 00:00:57,614
+When investigators opened the interface, live commuter logins were still streaming across the log.
+
+11
+00:00:58,596 --> 00:01:04,832
+Signal telemetry mapped the mirror uplink across three downtown relay stations before terminating near the harbor.
+
+12
+00:01:05,234 --> 00:01:11,898
+Declassified audit sheets showed the bypass port had been left open intentionally after the 2019 handover.
+
+13
+00:01:12,880 --> 00:01:17,916
+By dawn, the drives were wiped clean, and the contractor had vanished without a trace.
+
+14
+00:01:18,318 --> 00:01:23,718
+Someone built a ghost server inside the city's core, and nobody knows how many others are still running.

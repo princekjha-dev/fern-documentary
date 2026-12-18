@@ -1,0 +1,102 @@
+{
+  "file": "/home/naruto/copy-style/fern-documentary/renders/example_v5.mp4",
+  "qaPassed": false,
+  "criticalFailures": [
+    "subtitle_exceeds_two_lines"
+  ],
+  "durationSec": 84.24,
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": "25/1",
+    "pix_fmt": "yuv420p"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "integratedLUFS": -14.2,
+  "truePeakDBFS": -2.9,
+  "blackSegmentCount": 0,
+  "frozenPairCount": 0,
+  "nearStaticSequenceCount": 0,
+  "repeatedShotPairCount": 0,
+  "underexposedShotCount": 0,
+  "keyFrames": [
+    "qa-frame-1-at-2.53s.png",
+    "qa-frame-2-at-18.53s.png",
+    "qa-frame-3-at-35.38s.png",
+    "qa-frame-4-at-52.23s.png",
+    "qa-frame-5-at-67.39s.png",
+    "qa-frame-6-at-79.19s.png"
+  ],
+  "domLayout": {
+    "checkedShots": 14,
+    "subtitleCollisionCount": 0,
+    "textClippingCount": 0,
+    "overTwoLineSubtitleCount": 14,
+    "subtitleCollisions": [],
+    "textClippings": [],
+    "overTwoLineSubtitles": [
+      {
+        "shotId": "shot-001",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-002",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-003",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-004",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-005",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-006",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-007",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-008",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-009",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-010",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-011",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-012",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-013",
+        "lines": 3
+      },
+      {
+        "shotId": "shot-014",
+        "lines": 3
+      }
+    ],
+    "domQaPassed": false
+  }
+}

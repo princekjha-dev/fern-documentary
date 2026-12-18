@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Fern Documentary Scene Player</title>
+<link rel="stylesheet" href="/src/graphics/overlay-styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/examples/jsm/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage-root">
+  <canvas id="gl-canvas"></canvas>
+  <div id="scanline-layer"></div>
+  <div id="overlay-layer"></div>
+  <div id="transition-layer"></div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+
+import { buildDarkEnvMap, applyLightingRig } from "/src/lighting/lighting-rigs.js";
+import { disposeObjectTree } from "/src/materials/pbr-factory.js";
+import { createEnvironment } from "/src/environments/env-registry.js";
+import { loadCharacterRig, applyCharacterAction } from "/src/characters/character-rig.js";
+import { updateCameraShot } from "/src/cameras/camera-director.js";
+import { renderOverlaysForShot } from "/src/graphics/overlay-components.js";
+import { computeTransitionState } from "/src/transitions/transition-engine.js";
+
+const params = new URLSearchParams(location.search);
+const planUrl = params.get("plan") || "/project/production-plan.json";
+const chunkIdx = Number(params.get("chunk") ?? 0);
+const quality = params.get("quality") || "production";
+const noSub = params.get("nosub") === "1";
+const noOverlay = params.get("noov") === "1";
+const thumbMode = params.get("thumb") || "";
+const width = Number(params.get("w") || (quality === "draft" ? 960 : quality === "preview" ? 1280 : 1920));
+const height = Number(params.get("h") || (quality === "draft" ? 540 : quality === "preview" ? 720 : 1080));
+
+const canvas = document.getElementById("gl-canvas");
+const scanlineLayer = document.getElementById("scanline-layer");
+const overlayLayer = document.getElementById("overlay-layer");
+const transitionLayer = document.getElementById("transition-layer");
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: quality !== "draft",
+  powerPreference: "high-performance",
+  preserveDrawingBuffer: true,
+});
+renderer.setPixelRatio(1);
+renderer.setSize(width, height, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.14;
+renderer.shadowMap.enabled = quality !== "draft";
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.environment = buildDarkEnvMap(renderer);
+const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 140);
+
+let composer = null;
+let bokehPass = null;
+if (quality === "production") {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(width * 0.5, height * 0.5), 0.18, 0.50, 0.86);
+  composer.addPass(bloom);
+  bokehPass = new BokehPass(scene, camera, { focus: 4.5, aperture: 0.00010, maxblur: 0.0038 });
+  bokehPass.enabled = false;
+  composer.addPass(bokehPass);
+  composer.addPass(new OutputPass());
+}
+
+const planRes = thumbMode ? null : await fetch(planUrl);
+const plan = planRes ? await planRes.json() : { totalDuration: 1, shots: [] };
+const THUMB_PRESETS = {
+  A: {
+    id: "thumb-A", start: 0, end: 1,
+    environment: "underground-server-facility",
+    character: null,
+    camera: { mode: "dollyIn", from: [-0.35, 1.38, -2.6], to: [-0.35, 1.38, -2.6], lookAt: [1.55, 1.38, -6.4], fov: 36 },
+    overlays: [],
+  },
+  B: {
+    id: "thumb-B", start: 0, end: 1,
+    environment: "underground-corridor",
+    character: { role: "investigator", action: "openDoor", pos: [-0.18, 0, -2.2], rotY: Math.PI - 0.68 },
+    camera: { mode: "track", from: [-1.18, 1.48, 0.35], to: [-1.18, 1.48, 0.35], lookAt: [0.08, 1.32, -7.5], fov: 38 },
+    overlays: [],
+  },
+  C: {
+    id: "thumb-C", start: 0, end: 1,
+    environment: "exterior-transit-building",
+    character: null,
+    camera: { mode: "dollyIn", from: [-4.8, 2.7, 9.6], to: [-4.8, 2.7, 9.6], lookAt: [0.2, 3.2, -7.0], fov: 38 },
+    overlays: [{ type: "buildingCutaway" }],
+  },
+};
+const chunk = thumbMode && THUMB_PRESETS[thumbMode]
+  ? { shots: [THUMB_PRESETS[thumbMode]], start: 0, end: 1 }
+  : (plan.chunks ? plan.chunks[chunkIdx] : { shots: plan.shots, start: 0, end: plan.totalDuration });
+
+const charRoles = new Set();
+for (const shot of chunk.shots) {
+  if (shot.character?.role) charRoles.add(shot.character.role);
+}
+const rigMap = new Map();
+for (const role of charRoles) {
+  const rig = await loadCharacterRig(role);
+  rig.root.visible = false;
+  scene.add(rig.root);
+  rigMap.set(role, rig);
+}
+
+let activeEnvName = null;
+let activeEnv = null;
+let activeLightingName = null;
+let activeLightRig = null;
+
+function ensureEnvironment(envName, lightingOverride) {
+  if (activeEnvName !== envName) {
+    if (activeEnv) {
+      scene.remove(activeEnv.root);
+      disposeObjectTree(activeEnv.root);
+      activeEnv = null;
+    }
+    activeEnv = createEnvironment(envName);
+    scene.add(activeEnv.root);
+    activeEnvName = envName;
+  }
+  const presetName = lightingOverride || activeEnv.lightingPreset || "crimsonWorkstation";
+  if (activeLightingName !== presetName) {
+    if (activeLightRig) {
+      scene.remove(activeLightRig.rig);
+      activeLightRig = null;
+    }
+    activeLightRig = applyLightingRig(scene, renderer, presetName, quality !== "draft");
+    activeLightingName = presetName;
+  }
+}
+
+function findShot(tGlobal) {
+  for (let i = 0; i < chunk.shots.length; i++) {
+    const s = chunk.shots[i];
+    if (tGlobal >= s.start && tGlobal <= s.end + 1e-4) return s;
+  }
+  return chunk.shots[chunk.shots.length - 1];
+}
+
+function renderAt(tGlobal) {
+  const shot = findShot(tGlobal);
+  const localT = Math.max(0, tGlobal - shot.start);
+  const dur = Math.max(0.1, shot.end - shot.start);
+
+  ensureEnvironment(shot.environment || "dark-computer-workstation", shot.lighting);
+  if (activeEnv.update) activeEnv.update(tGlobal, localT);
+
+  for (const rig of rigMap.values()) rig.root.visible = false;
+  if (shot.character && rigMap.has(shot.character.role)) {
+    const rig = rigMap.get(shot.character.role);
+    rig.root.visible = true;
+    if (shot.character.walkFrom && shot.character.walkTo) {
+      const u = Math.min(1, localT / dur);
+      const [x0, y0, z0] = shot.character.walkFrom;
+      const [x1, y1, z1] = shot.character.walkTo;
+      rig.root.position.set(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u);
+      rig.root.rotation.y = Math.atan2(x1 - x0, z1 - z0);
+    } else {
+      rig.root.position.set(...(shot.character.pos || [0, 0, 0]));
+      rig.root.rotation.y = shot.character.rotY ?? 0;
+    }
+    applyCharacterAction(rig, shot.character.action || "idle", localT, { speed: shot.character.speed ?? 1 });
+  }
+
+  const camInfo = updateCameraShot(camera, shot.camera || {}, localT, dur, { bounds: activeEnv.bounds });
+
+  if (bokehPass) {
+    const wantDOF = shot.camera?.mode === "rackFocus" || shot.camera?.mode === "macroCloseUp" || shot.camera?.dof;
+    bokehPass.enabled = !!wantDOF;
+    if (wantDOF) {
+      bokehPass.uniforms["focus"].value = camInfo.focusDistance;
+      bokehPass.uniforms["aperture"].value = shot.camera?.aperture ?? 0.00012;
+      bokehPass.uniforms["maxblur"].value = shot.camera?.maxBlur ?? 0.0038;
+    }
+  }
+
+  // Never render scanlines over browser UI, document inspection, or archival photos
+  const hasCleanOverlay = (shot.overlays || []).some((o) =>
+    ["browserReconstruction", "documentRedaction", "evidenceComparison", "archivalPhoto"].includes(o.type)
+  );
+  scanlineLayer.style.display = (hasCleanOverlay || shot.disableScanlines) ? "none" : "block";
+
+  const renderShot = noOverlay
+    ? { ...shot, overlays: [], subtitle: "", sourceRef: null }
+    : noSub
+      ? { ...shot, subtitle: "" }
+      : shot;
+  renderOverlaysForShot(overlayLayer, renderShot, localT, dur);
+
+  const tr = computeTransitionState(shot.transition || "hardCut", localT, dur, 0.16);
+  if (tr.blackAlpha > 0.01) {
+    transitionLayer.style.background = `rgba(11,10,11,${tr.blackAlpha.toFixed(3)})`;
+  } else if (tr.glitchIntensity > 0.01) {
+    transitionLayer.style.background = `rgba(255,255,255,${(0.28 * tr.glitchIntensity).toFixed(2)})`;
+  } else if (tr.occlusionAlpha > 0.01) {
+    const xPct = (tr.occlusionX * 100).toFixed(1);
+    transitionLayer.style.background = `linear-gradient(90deg, transparent ${Math.max(0, Number(xPct) - 35)}%, #050506 ${xPct}%, transparent ${Math.min(100, Number(xPct) + 35)}%)`;
+  } else {
+    transitionLayer.style.background = "transparent";
+  }
+
+  if (composer) composer.render();
+  else renderer.render(scene, camera);
+}
+
+window.seekTo = (t) => renderAt(t);
+window.chunkMeta = {
+  index: chunkIdx,
+  start: chunk.start,
+  end: chunk.end,
+  totalDuration: plan.totalDuration,
+};
+renderAt(chunk.start);
+window.READY = true;
+</script>
+</body>
+</html>

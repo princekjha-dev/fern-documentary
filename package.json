@@ -1,0 +1,19 @@
+{
+  "name": "fern-documentary",
+  "version": "2.0.0",
+  "description": "A cinematic investigative documentary production skill for narration-driven 3D animation, archival storytelling, motion graphics, and long-form video production.",
+  "type": "module",
+  "private": true,
+  "author": "Prince Kumar Jha (https://github.com/princekjha-dev)",
+  "scripts": {
+    "produce": "node src/engine/produce.mjs",
+    "verify": "node src/quality/qa-verifier.mjs",
+    "test": "node tests/run-tests.mjs",
+    "clean": "node scripts/clean-project.mjs",
+    "check": "node style.mjs check"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0",
+    "three": "^0.170.0"
+  }
+}

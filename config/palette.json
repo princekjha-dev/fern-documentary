@@ -1,0 +1,29 @@
+{
+  "name": "Fern Investigative Documentary Palette",
+  "primary": {
+    "obsidianBlack": "#0B0A0B",
+    "investigativeRed": "#D02102",
+    "dossierBlue": "#3E5DE6",
+    "primaryWhite": "#E8E8E8",
+    "secondaryGray": "#BFBDBD"
+  },
+  "extended": {
+    "crimsonHighlight": "#EF411A",
+    "crimsonDeep": "#8C0601",
+    "crimsonShadow": "#4A0503",
+    "charcoalSlate": "#16171B",
+    "concreteDark": "#2A2B2E",
+    "concreteMid": "#605859",
+    "mutedMeta": "#7F7A7B",
+    "silverMeta": "#A09E9D",
+    "dossierBlueGlow": "rgba(62, 93, 230, 0.45)",
+    "steelCyan": "#4FA8C8",
+    "sodiumAmber": "#D9822B",
+    "browserChrome": "#ECECEC",
+    "browserSurface": "#F4F5F6"
+  },
+  "typography": {
+    "mono": "'JetBrains Mono', monospace",
+    "sans": "'Inter', sans-serif"
+  }
+}

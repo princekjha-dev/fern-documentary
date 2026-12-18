@@ -1,0 +1,90 @@
+{
+  "underexposedCount": 0,
+  "underexposedShots": [],
+  "shots": [
+    {
+      "shotId": "shot-001",
+      "env": "dark-computer-workstation",
+      "meanLuma": 22.12,
+      "darkRatio": 0.53
+    },
+    {
+      "shotId": "shot-002",
+      "env": "underground-server-facility",
+      "meanLuma": 33.42,
+      "darkRatio": 0.494
+    },
+    {
+      "shotId": "shot-003",
+      "env": "exterior-transit-building",
+      "meanLuma": 26.11,
+      "darkRatio": 0.4
+    },
+    {
+      "shotId": "shot-004",
+      "env": "underground-corridor",
+      "meanLuma": 24.63,
+      "darkRatio": 0.633
+    },
+    {
+      "shotId": "shot-005",
+      "env": "underground-server-facility",
+      "meanLuma": 12.62,
+      "darkRatio": 0.757
+    },
+    {
+      "shotId": "shot-006",
+      "env": "underground-server-facility",
+      "meanLuma": 20.85,
+      "darkRatio": 0.62
+    },
+    {
+      "shotId": "shot-007",
+      "env": "criminal-investigation-room",
+      "meanLuma": 24.3,
+      "darkRatio": 0.414
+    },
+    {
+      "shotId": "shot-008",
+      "env": "dark-computer-workstation",
+      "meanLuma": 15.33,
+      "darkRatio": 0.605
+    },
+    {
+      "shotId": "shot-009",
+      "env": "dark-computer-workstation",
+      "meanLuma": 15.37,
+      "darkRatio": 0.616
+    },
+    {
+      "shotId": "shot-010",
+      "env": "dark-computer-workstation",
+      "meanLuma": 51.12,
+      "darkRatio": 0.105
+    },
+    {
+      "shotId": "shot-011",
+      "env": "geographic-map-env",
+      "meanLuma": 21.57,
+      "darkRatio": 0.361
+    },
+    {
+      "shotId": "shot-012",
+      "env": "security-control-room",
+      "meanLuma": 64.9,
+      "darkRatio": 0.539
+    },
+    {
+      "shotId": "shot-013",
+      "env": "underground-server-facility",
+      "meanLuma": 17.43,
+      "darkRatio": 0.657
+    },
+    {
+      "shotId": "shot-014",
+      "env": "city-street-night",
+      "meanLuma": 21.24,
+      "darkRatio": 0.687
+    }
+  ]
+}

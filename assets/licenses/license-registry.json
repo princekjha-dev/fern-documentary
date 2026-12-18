@@ -1,0 +1,69 @@
+{
+  "registryVersion": "1.0.0",
+  "assets": [
+    {
+      "id": "investigator-glb",
+      "path": "assets/models/investigator.glb",
+      "type": "3d-rigged-character",
+      "author": "Generated locally via Blender 5.3.1 (characters/generate-characters.py)",
+      "license": "CC0-1.0 / MIT",
+      "notes": "23-bone rigged anonymous investigator silhouette in trench coat, 3,860 vertices."
+    },
+    {
+      "id": "operator-glb",
+      "path": "assets/models/operator.glb",
+      "type": "3d-rigged-character",
+      "author": "Generated locally via Blender 5.3.1 (characters/generate-characters.py)",
+      "license": "CC0-1.0 / MIT",
+      "notes": "23-bone rigged workstation operator character, 3,860 vertices."
+    },
+    {
+      "id": "subject-glb",
+      "path": "assets/models/subject.glb",
+      "type": "3d-rigged-character",
+      "author": "Generated locally via Blender 5.3.1 (src/characters/generate-characters.py)",
+      "license": "Project-Generated",
+      "notes": "23-bone rigged documentary subject character in tailored blazer, 4,110 vertices."
+    },
+    {
+      "id": "engineer-glb",
+      "path": "assets/models/engineer.glb",
+      "type": "3d-rigged-character",
+      "author": "Generated locally via Blender 5.3.1 (src/characters/generate-characters.py)",
+      "license": "Project-Generated",
+      "notes": "23-bone rigged municipal engineer character in utility jacket, 4,110 vertices."
+    },
+    {
+      "id": "jetbrains-mono-font",
+      "path": "assets/fonts/JetBrainsMono-Regular.ttf",
+      "type": "font",
+      "author": "JetBrains",
+      "source": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono",
+      "license": "SIL Open Font License 1.1"
+    },
+    {
+      "id": "inter-font",
+      "path": "assets/fonts/Inter-Variable.ttf",
+      "type": "font",
+      "author": "Rasmus Andersson",
+      "source": "https://github.com/google/fonts/tree/main/ofl/inter",
+      "license": "SIL Open Font License 1.1"
+    },
+    {
+      "id": "earshot-foley-bank",
+      "path": "assets/audio/*.wav",
+      "type": "audio-foley",
+      "author": "earshot (Public Domain recorded acoustic models)",
+      "license": "CC0 / Public Domain",
+      "notes": "Footsteps, typing, mouse click, door shut, shutter cut, electrical hum, night street, tension impact."
+    },
+    {
+      "id": "procedural-underscore",
+      "path": "audio/sound-designer.mjs",
+      "type": "audio-music",
+      "author": "Local deterministic PCM synthesizer",
+      "license": "MIT",
+      "notes": "Royalty-free procedural D-minor documentary drone and pulse."
+    }
+  ]
+}

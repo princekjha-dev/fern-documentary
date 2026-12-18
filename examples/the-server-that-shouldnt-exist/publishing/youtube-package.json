@@ -1,0 +1,100 @@
+{
+  "recommendedTitle": "The Server That Shouldn't Exist",
+  "titleOptions": [
+    "The Hidden Server Found Running Inside a Sealed City Basement",
+    "Why an Empty Transit Room Was Drawing 4.2 Kilowatts at 2:14 AM",
+    "The Server That Shouldn't Exist",
+    "How 14,280 Packets Exposed a Ghost Node Beneath City Hall",
+    "The 2019 Bypass Port Nobody Was Supposed to Find"
+  ],
+  "openingDescription": "At 2:14 a.m., a municipal network monitor flagged 14,280 encrypted packets leaving a room that had been sealed for seven years. Here is how investigators traced the power draw, the 2019 bypass port, and the server that vanished before dawn.",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "title": "Chapter 1: Cold Open"
+    },
+    {
+      "timestamp": "00:14",
+      "title": "Chapter 2: Inside the Server Vault"
+    },
+    {
+      "timestamp": "00:33",
+      "title": "Chapter 3: The Dossier & Trail"
+    },
+    {
+      "timestamp": "00:58",
+      "title": "Chapter 4: Geographic Trace & Evidence"
+    },
+    {
+      "timestamp": "01:12",
+      "title": "Chapter 5: Unanswered Ending"
+    }
+  ],
+  "keywords": [
+    "investigative documentary",
+    "cybersecurity mystery",
+    "3d documentary",
+    "hidden server",
+    "network forensics"
+  ],
+  "hashtags": [
+    "#documentary",
+    "#cybersecurity",
+    "#investigation",
+    "#3danimation"
+  ],
+  "sourcesAndCredits": [
+    "Visuals: Procedural 3D environments & rigged characters (fern-documentary, fictional demonstration).",
+    "Audio: Procedural D-minor underscore & earshot CC0 acoustic foley; neural voiceover via edge-tts.",
+    "Note: All names, IP addresses, logs, and entities in this demonstration are fictional."
+  ],
+  "pinnedComment": "If an abandoned basement switch started pulling 4.2 kW at 2:14 a.m., what would be your first guess—legacy hardware forgotten on a ledger, or an intentional tap? Let's discuss below.",
+  "communityPost": "New investigative short documentary: \"The Server That Shouldn't Exist\" — exploring how a single 4.2 kW power discrepancy uncovered an unregistered relay node inside a sealed municipal sublevel.",
+  "endScreenRecommendations": [
+    "Link to full long-form cybersecurity investigation playlist",
+    "Subscribe card placed at final 10 seconds during exterior fade"
+  ],
+  "relatedVideos": [
+    "Deep-dive: How air-gapped networks leak telemetry",
+    "Case study: Auditing municipal transit infrastructure"
+  ],
+  "shortsExcerpts": [
+    {
+      "range": "00:00-00:28",
+      "hook": "Why a sealed basement pulled 4.2 kW at 2:14 AM"
+    },
+    {
+      "range": "00:28-00:58",
+      "hook": "Following 14,280 packets to relay-409.local"
+    }
+  ],
+  "experimentalSchedule": {
+    "audience": "United States (American English)",
+    "creatorTimezone": "Asia/Kolkata (IST, UTC+05:30)",
+    "note": "Experimental schedule only (no fabricated CTR or analytics claims). Accounts for US Daylight Saving Time (EDT UTC-4 vs EST UTC-5).",
+    "slots": [
+      {
+        "day": "Thursday / Friday",
+        "usEasternStandard": "16:30 EST",
+        "usEasternDaylight": "17:30 EDT",
+        "indiaIST": "03:00 IST (next morning)"
+      },
+      {
+        "day": "Saturday",
+        "usEasternStandard": "11:00 EST",
+        "usEasternDaylight": "12:00 EDT",
+        "indiaIST": "21:30 IST"
+      }
+    ]
+  },
+  "thumbnailRecommendation": {
+    "concept": "A",
+    "sourcePng": "concept-a.png",
+    "exportedJpg": "recommended.jpg",
+    "resolution": "1280x720",
+    "fileSizeBytes": 84588,
+    "youtubeUnder2MB": true,
+    "reason": "Concept A (Hidden Crimson Server Rack) provides an unmistakable 3D focal subject (Glowing Rack 14 & fiber cables in underground vault), strong silhouette separation at 160x90 (33.4 contrast std), and minimal bold text (\"IT SHOULDN'T EXIST\")."
+  },
+  "authorizationStatus": "PENDING EXTERNAL ACTION — Requires explicit creator approval before uploading or publishing."
+}

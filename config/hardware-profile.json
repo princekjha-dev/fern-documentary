@@ -1,0 +1,64 @@
+{
+  "profileName": "ubuntu-i3-1115G4-7gb",
+  "targetHardware": {
+    "os": "Ubuntu Linux",
+    "cpu": "Intel Core i3-1115G4 (4 threads)",
+    "ramGB": 7,
+    "gpu": "Intel UHD Graphics (TGL GT2)"
+  },
+  "rendering": {
+    "draft": {
+      "width": 960,
+      "height": 540,
+      "fps": 15,
+      "crf": 26,
+      "preset": "ultrafast",
+      "pixelRatio": 1,
+      "shadowMapSize": 512,
+      "enableShadows": false,
+      "enableBloom": false,
+      "enableDOF": false,
+      "maxChunkDurationSec": 28,
+      "recycleBrowserEveryChunks": 2,
+      "workerLimit": 1
+    },
+    "preview": {
+      "width": 1280,
+      "height": 720,
+      "fps": 20,
+      "crf": 22,
+      "preset": "veryfast",
+      "pixelRatio": 1,
+      "shadowMapSize": 512,
+      "enableShadows": true,
+      "enableBloom": false,
+      "enableDOF": false,
+      "maxChunkDurationSec": 24,
+      "recycleBrowserEveryChunks": 2,
+      "workerLimit": 1
+    },
+    "production": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "crf": 18,
+      "preset": "fast",
+      "pixelRatio": 1,
+      "shadowMapSize": 1024,
+      "enableShadows": true,
+      "enableBloom": true,
+      "enableDOF": true,
+      "maxChunkDurationSec": 18,
+      "recycleBrowserEveryChunks": 1,
+      "workerLimit": 1
+    }
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "targetLUFS": -14.0,
+    "maxTruePeakDB": -2.5,
+    "lra": 7.0,
+    "aacBitrate": "256k"
+  }
+}

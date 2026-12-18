@@ -1,0 +1,83 @@
+{
+  "shotCount": 14,
+  "adjacentShotTransitions": [
+    {
+      "from": "shot-001",
+      "to": "shot-002",
+      "ssim": 0.1273,
+      "dhashDistance": 27
+    },
+    {
+      "from": "shot-002",
+      "to": "shot-003",
+      "ssim": 0.0172,
+      "dhashDistance": 33
+    },
+    {
+      "from": "shot-003",
+      "to": "shot-004",
+      "ssim": -0.0488,
+      "dhashDistance": 29
+    },
+    {
+      "from": "shot-004",
+      "to": "shot-005",
+      "ssim": 0.4371,
+      "dhashDistance": 23
+    },
+    {
+      "from": "shot-005",
+      "to": "shot-006",
+      "ssim": 0.0106,
+      "dhashDistance": 31
+    },
+    {
+      "from": "shot-006",
+      "to": "shot-007",
+      "ssim": 0.0989,
+      "dhashDistance": 43
+    },
+    {
+      "from": "shot-007",
+      "to": "shot-008",
+      "ssim": 0.1603,
+      "dhashDistance": 34
+    },
+    {
+      "from": "shot-008",
+      "to": "shot-009",
+      "ssim": 0.7964,
+      "dhashDistance": 7
+    },
+    {
+      "from": "shot-009",
+      "to": "shot-010",
+      "ssim": 0.0065,
+      "dhashDistance": 29
+    },
+    {
+      "from": "shot-010",
+      "to": "shot-011",
+      "ssim": -0.0092,
+      "dhashDistance": 27
+    },
+    {
+      "from": "shot-011",
+      "to": "shot-012",
+      "ssim": 0.0334,
+      "dhashDistance": 27
+    },
+    {
+      "from": "shot-012",
+      "to": "shot-013",
+      "ssim": 0.0717,
+      "dhashDistance": 34
+    },
+    {
+      "from": "shot-013",
+      "to": "shot-014",
+      "ssim": -0.1254,
+      "dhashDistance": 28
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Dependencies & runtime environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary render fragments, caches, and release bundles
+**/chunks/
+**/audio_work/
+**/research_assets/
+**/.hyperframes/
+dist/
+renders/*.mp4
+renders/snaps/
+renders/qa/
+reference/*.mp4
+study/frames/
+study/sheets/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

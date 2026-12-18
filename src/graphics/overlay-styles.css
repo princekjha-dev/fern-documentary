@@ -1,0 +1,200 @@
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/Inter-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --bg: #0B0A0B;
+  --red: #D02102;
+  --red-bright: #EF411A;
+  --blue: #3E5DE6;
+  --blue-glow: rgba(62, 93, 230, 0.45);
+  --white: #E8E8E8;
+  --gray: #BFBDBD;
+  --muted: #7F7A7B;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--mono);
+}
+
+#stage-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#gl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#scanline-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.008) 0px,
+    rgba(255, 255, 255, 0.008) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+#overlay-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+#transition-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.fern-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fern-dark-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 10, 11, 0.92);
+}
+
+.fern-pill {
+  padding: 2.1rem 4.4rem;
+  border-radius: 999px;
+  border: 3.5px solid #F0F0F0;
+  background: rgba(11, 10, 11, 0.96);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.42), inset 0 0 14px rgba(255, 255, 255, 0.12);
+  font-family: var(--mono);
+  font-size: 3.3rem;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.fern-evidence-label {
+  position: absolute;
+  left: 5.5%;
+  bottom: 14.5%;
+  border: 2px solid var(--blue);
+  background: rgba(11, 10, 11, 0.90);
+  box-shadow: 0 0 16px var(--blue-glow);
+  padding: 0.65rem 1.45rem;
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  color: var(--white);
+}
+
+.fern-corner-ref {
+  position: absolute;
+  left: 2.2%;
+  bottom: 2.6%;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #A09E9D;
+  background: rgba(11, 10, 11, 0.72);
+  padding: 0.25rem 0.6rem;
+  border-left: 2px solid #3E5DE6;
+}
+
+.fern-top-tag {
+  position: absolute;
+  right: 2.4%;
+  top: 2.6%;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: #A09E9D;
+  background: rgba(11, 10, 11, 0.65);
+  padding: 0.25rem 0.6rem;
+}
+
+.fern-subtitle-wrap {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 4.2%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.fern-subtitle {
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 1.52rem;
+  line-height: 1.38;
+  font-weight: 500;
+  color: var(--white);
+  background: rgba(11, 10, 11, 0.86);
+  padding: 0.55rem 1.45rem;
+  border-radius: 4px;
+  max-width: 1180px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+}
+
+.fern-red-box {
+  border: 3.5px solid var(--red);
+  background: rgba(11, 10, 11, 0.95);
+  box-shadow: 0 0 24px rgba(208, 33, 2, 0.28);
+  padding: 1.35rem 2.8rem;
+  font-family: var(--mono);
+  font-size: 3.9rem;
+  color: var(--white);
+}
+
+.fern-card {
+  border: 2px solid #2b2e36;
+  background: rgba(11, 10, 11, 0.94);
+  padding: 1.8rem 2.2rem;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78);
+}
+
+.fern-card-blue {
+  border-color: var(--blue);
+  box-shadow: 0 0 22px var(--blue-glow);
+}
+
+.fern-card-red {
+  border-color: var(--red);
+  box-shadow: 0 0 24px rgba(208, 33, 2, 0.26);
+}

@@ -1,0 +1,25 @@
+{
+  "referenceMeasured": {
+    "cutsPerMinute": 21,
+    "averageShotSec": 2.73,
+    "shortestShotSec": 0.04,
+    "longestShotSec": 22.4
+  },
+  "beatPacing": {
+    "cold_open": { "minSec": 1.5, "maxSec": 3.0, "label": "Opening hook" },
+    "stakes": { "minSec": 2.0, "maxSec": 4.0, "label": "Stakes" },
+    "mystery": { "minSec": 2.5, "maxSec": 4.5, "label": "Central mystery" },
+    "investigation": { "minSec": 3.0, "maxSec": 6.0, "label": "Investigation" },
+    "technical": { "minSec": 4.0, "maxSec": 8.0, "label": "Technical explanation" },
+    "contradiction": { "minSec": 3.0, "maxSec": 5.5, "label": "Contradiction" },
+    "discovery": { "minSec": 3.0, "maxSec": 6.0, "label": "Evidence discovery" },
+    "suspense": { "minSec": 5.0, "maxSec": 10.0, "label": "Suspense" },
+    "revelation": { "minSec": 3.5, "maxSec": 9.0, "label": "Major revelation" },
+    "resolution": { "minSec": 4.5, "maxSec": 10.0, "label": "Consequences / resolution" }
+  },
+  "retentionRules": {
+    "hookWindowSec": 30,
+    "maxStaticHoldSec": 8.0,
+    "minOverlayChangeSec": 5.5
+  }
+}

@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>example</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --bg: #0B0A0B;
+    --ink: #E8E8E8;
+    --muted: #7F7A7B;
+    --silver: #BFBDBD;
+    --red: #D02102;
+    --red-bright: #EF411A;
+    --red-deep: #4A0503;
+    --blue: #3E5DE6;
+    --blue-glow: rgba(62, 93, 230, 0.45);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --u: calc(1080px / 1080);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  #root {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: var(--mono);
+    color: var(--ink);
+  }
+  .fill { position: absolute; inset: 0; }
+  .center { display: flex; align-items: center; justify-content: center; }
+
+  /* Subtle CRT / monitor scanlines across graphic scenes */
+  .scanlines {
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) calc(1 * var(--u)),
+      transparent calc(1 * var(--u)),
+      transparent calc(4 * var(--u))
+    );
+  }
+
+  /* Corner documentary metadata tags */
+  .meta-cite {
+    position: absolute;
+    left: calc(36 * var(--u));
+    bottom: calc(28 * var(--u));
+    font: 500 calc(16 * var(--u)) var(--sans);
+    color: #A09E9D;
+    background: rgba(255, 255, 255, 0.06);
+    padding: calc(4 * var(--u)) calc(8 * var(--u));
+    letter-spacing: 0.02em;
+  }
+  .meta-top-right {
+    position: absolute;
+    right: calc(42 * var(--u));
+    top: calc(30 * var(--u));
+    font: 500 calc(18 * var(--u)) var(--sans);
+    color: #A09E9D;
+    letter-spacing: 0.02em;
+  }
+
+  /* Scene 1: Dramatic crimson-lit stand-in + lower-left dossier tag */
+  #stand-in .in {
+    position: absolute;
+    inset: -4%;
+    background:
+      radial-gradient(ellipse at 68% 42%, rgba(239, 65, 26, 0.55) 0%, rgba(208, 33, 2, 0.35) 28%, rgba(74, 5, 3, 0.72) 62%, #0B0A0B 100%),
+      linear-gradient(125deg, #2A0302 0%, #8C0601 48%, #0B0A0B 90%);
+  }
+  #stand-in .blinds {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(208, 33, 2, 0.35) 0px,
+      rgba(208, 33, 2, 0.35) calc(18 * var(--u)),
+      rgba(11, 10, 11, 0.55) calc(18 * var(--u)),
+      rgba(11, 10, 11, 0.55) calc(34 * var(--u))
+    );
+    opacity: 0.6;
+  }
+  #stand-in .desk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    background: linear-gradient(180deg, #1F0706 0%, #0B0A0B 100%);
+    border-top: calc(2 * var(--u)) solid rgba(239, 65, 26, 0.45);
+  }
+  #stand-in .laptop {
+    position: absolute;
+    right: 16%;
+    bottom: 22%;
+    width: calc(360 * var(--u));
+    height: calc(230 * var(--u));
+    background: linear-gradient(160deg, #181416 0%, #070607 100%);
+    border-left: calc(3 * var(--u)) solid rgba(239, 65, 26, 0.65);
+    box-shadow: calc(-30 * var(--u)) 0 calc(80 * var(--u)) rgba(239, 65, 26, 0.4);
+  }
+  #stand-in .head {
+    position: absolute;
+    left: 44%;
+    top: 23%;
+    width: calc(220 * var(--u));
+    height: calc(270 * var(--u));
+    border-radius: 50%;
+    background: radial-gradient(circle at 68% 45%, #E65232 0%, #5C120B 48%, #160909 100%);
+    box-shadow: calc(18 * var(--u)) 0 calc(50 * var(--u)) rgba(239, 65, 26, 0.35);
+  }
+  #stand-in .body {
+    position: absolute;
+    left: 34%;
+    top: 50%;
+    width: calc(560 * var(--u));
+    height: 55%;
+    border-radius: calc(260 * var(--u)) calc(260 * var(--u)) 0 0;
+    background: linear-gradient(90deg, #140808 0%, #3E0B08 65%, #A32010 100%);
+  }
+  #stand-in .label {
+    position: absolute;
+    right: calc(42 * var(--u));
+    bottom: calc(28 * var(--u));
+    font: 600 calc(20 * var(--u)) var(--mono);
+    letter-spacing: 0.16em;
+    color: rgba(232, 232, 232, 0.5);
+    z-index: 2;
+  }
+
+  #lower-tag .box {
+    position: absolute;
+    left: calc(120 * var(--u));
+    bottom: calc(140 * var(--u));
+    border: calc(2 * var(--u)) solid var(--blue);
+    background: rgba(11, 10, 11, 0.85);
+    box-shadow: 0 0 calc(16 * var(--u)) var(--blue-glow);
+    padding: calc(10 * var(--u)) calc(24 * var(--u));
+    font: 500 calc(32 * var(--u)) var(--mono);
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  /* Scene 2: Glowing Quote Pills */
+  .pill-wrap .pill {
+    padding: calc(36 * var(--u)) calc(78 * var(--u));
+    border-radius: 999px;
+    border: calc(4 * var(--u)) solid #F0F0F0;
+    background: rgba(11, 10, 11, 0.96);
+    box-shadow:
+      0 0 calc(24 * var(--u)) rgba(255, 255, 255, 0.45),
+      inset 0 0 calc(14 * var(--u)) rgba(255, 255, 255, 0.14);
+    font: 500 calc(62 * var(--u)) var(--mono);
+    color: #F2F2F2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* Scene 3: Dossier Portrait & Node-Graph Connection */
+  #diagram-stage {
+    position: relative;
+    width: calc(1480 * var(--u));
+    height: calc(740 * var(--u));
+  }
+  .dossier-node {
+    position: absolute;
+    left: calc(560 * var(--u));
+    top: calc(180 * var(--u));
+    width: calc(250 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(14 * var(--u));
+  }
+  .portrait-frame {
+    width: calc(250 * var(--u));
+    height: calc(310 * var(--u));
+    border: calc(3 * var(--u)) solid var(--blue);
+    box-shadow: 0 0 calc(18 * var(--u)) var(--blue-glow);
+    background: #484C52;
+    position: relative;
+    overflow: hidden;
+  }
+  .portrait-name {
+    width: 100%;
+    text-align: center;
+    border: calc(2.5 * var(--u)) solid var(--blue);
+    box-shadow: 0 0 calc(12 * var(--u)) var(--blue-glow);
+    background: #0B0A0B;
+    padding: calc(7 * var(--u)) calc(12 * var(--u));
+    font: 500 calc(28 * var(--u)) var(--mono);
+    color: var(--ink);
+  }
+  .conn-line {
+    position: absolute;
+    background: var(--silver);
+    transform-origin: left center;
+  }
+  .conn-1 {
+    left: calc(836 * var(--u));
+    top: calc(335 * var(--u));
+    width: calc(150 * var(--u));
+    height: calc(2 * var(--u));
+  }
+  .node-icon {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(12 * var(--u));
+  }
+  .node-1 {
+    left: calc(1012 * var(--u));
+    top: calc(286 * var(--u));
+    width: calc(110 * var(--u));
+  }
+  .conn-2 {
+    left: calc(1148 * var(--u));
+    top: calc(335 * var(--u));
+    width: calc(150 * var(--u));
+    height: calc(2 * var(--u));
+  }
+  .node-2 {
+    left: calc(1324 * var(--u));
+    top: calc(280 * var(--u));
+    width: calc(130 * var(--u));
+  }
+  .pkts-badge {
+    font: 600 calc(20 * var(--u)) var(--mono);
+    color: var(--silver);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .conn-3-svg {
+    position: absolute;
+    left: calc(1474 * var(--u));
+    top: calc(335 * var(--u));
+    width: calc(120 * var(--u));
+    height: calc(340 * var(--u));
+    overflow: visible;
+  }
+  .node-3 {
+    left: calc(1344 * var(--u));
+    top: calc(608 * var(--u));
+    width: calc(110 * var(--u));
+  }
+  .mini-url-box {
+    position: absolute;
+    left: calc(966 * var(--u));
+    top: calc(632 * var(--u));
+    border: calc(3 * var(--u)) solid var(--red);
+    padding: calc(12 * var(--u)) calc(26 * var(--u));
+    font: 500 calc(32 * var(--u)) var(--mono);
+    color: var(--ink);
+    background: #0B0A0B;
+    white-space: nowrap;
+  }
+
+  /* Scene 4A: Red-boxed URL + Pointer Click */
+  .hero-url-box {
+    border: calc(4 * var(--u)) solid var(--red);
+    padding: calc(24 * var(--u)) calc(52 * var(--u));
+    font: 500 calc(70 * var(--u)) var(--mono);
+    color: #F2F2F2;
+    letter-spacing: 0.02em;
+    background: #0B0A0B;
+    box-shadow: 0 0 calc(24 * var(--u)) rgba(208, 33, 2, 0.25);
+  }
+  .hero-url-box .redact {
+    display: inline-block;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(130, 130, 135, 0.55) 0px,
+      rgba(130, 130, 135, 0.55) calc(16 * var(--u)),
+      rgba(70, 70, 75, 0.7) calc(16 * var(--u)),
+      rgba(70, 70, 75, 0.7) calc(32 * var(--u))
+    );
+    color: rgba(232, 232, 232, 0.78);
+    padding: 0 calc(10 * var(--u));
+    filter: blur(calc(1.2 * var(--u)));
+  }
+  #cursor-wrap {
+    position: absolute;
+    left: calc(960 * var(--u));
+    top: calc(565 * var(--u));
+  }
+
+  /* Scene 4B: Browser Window Macro Cut (fills frame like reference) */
+  #browser-scene .browser-win {
+    width: 1920px;
+    height: 1080px;
+    background: #0B0A0B;
+    overflow: hidden;
+  }
+  .b-tabs {
+    height: calc(92 * var(--u));
+    background: #D6D8DC;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 calc(32 * var(--u));
+    gap: calc(20 * var(--u));
+  }
+  .b-tab {
+    width: calc(520 * var(--u));
+    height: calc(74 * var(--u));
+    background: #F4F5F6;
+    border-radius: calc(16 * var(--u)) calc(16 * var(--u)) 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 calc(28 * var(--u));
+    font: 500 calc(26 * var(--u)) var(--sans);
+    color: #202124;
+  }
+  .b-plus {
+    font: 400 calc(36 * var(--u)) var(--sans);
+    color: #5F6368;
+    padding-bottom: calc(18 * var(--u));
+  }
+  .b-addr-bar {
+    height: calc(106 * var(--u));
+    background: #F4F5F6;
+    display: flex;
+    align-items: center;
+    padding: 0 calc(28 * var(--u));
+    gap: calc(24 * var(--u));
+    border-bottom: calc(2 * var(--u)) solid #DCDFE4;
+  }
+  .b-back {
+    width: calc(56 * var(--u));
+    height: calc(56 * var(--u));
+    border-radius: 50%;
+    border: calc(2 * var(--u)) solid #7F8287;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #202124;
+    font: 700 calc(28 * var(--u)) var(--sans);
+  }
+  .b-omnibox {
+    flex: 1;
+    height: calc(68 * var(--u));
+    background: #FFFFFF;
+    border-radius: calc(34 * var(--u));
+    display: flex;
+    align-items: center;
+    padding: 0 calc(26 * var(--u));
+    gap: calc(18 * var(--u));
+    font: 400 calc(28 * var(--u)) var(--sans);
+    color: #202124;
+    border: calc(1.5 * var(--u)) solid #E0E2E6;
+  }
+  .b-info-dot {
+    width: calc(34 * var(--u));
+    height: calc(34 * var(--u));
+    border-radius: 50%;
+    border: calc(2 * var(--u)) solid #5F6368;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 600 calc(20 * var(--u)) var(--sans);
+    color: #5F6368;
+  }
+  .b-site-nav {
+    height: calc(116 * var(--u));
+    background: #080809;
+    display: flex;
+    align-items: center;
+    padding: 0 calc(54 * var(--u));
+    gap: calc(64 * var(--u));
+    border-bottom: calc(2 * var(--u)) solid #1F1F22;
+  }
+  .b-brand {
+    font: 500 calc(38 * var(--u)) var(--sans);
+    color: #C7C9CC;
+  }
+  .b-nav-item {
+    font: 500 calc(26 * var(--u)) var(--sans);
+    color: #8E9297;
+    letter-spacing: 0.06em;
+  }
+  .b-site-body {
+    padding: calc(56 * var(--u)) calc(54 * var(--u));
+    background: #101114;
+    height: calc(606 * var(--u));
+  }
+  .b-panel {
+    background: #181A1F;
+    border: calc(1.5 * var(--u)) solid #2B2E35;
+    padding: calc(34 * var(--u)) calc(40 * var(--u));
+  }
+  .b-panel-title {
+    font: 600 calc(32 * var(--u)) var(--sans);
+    color: #E2E4E8;
+    margin-bottom: calc(24 * var(--u));
+  }
+  .b-row {
+    display: flex;
+    justify-content: space-between;
+    padding: calc(18 * var(--u)) 0;
+    border-top: calc(1 * var(--u)) solid #262930;
+    font: 400 calc(24 * var(--u)) var(--mono);
+    color: #A0A5AD;
+  }
+  .b-row .tag-red {
+    color: var(--red-bright);
+    font-weight: 600;
+  }
+
+  /* Glitch flash overlay */
+  #glitch-flash .in {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.85) 0px,
+      rgba(255,255,255,0.85) calc(12 * var(--u)),
+      rgba(208,33,2,0.55) calc(12 * var(--u)),
+      rgba(208,33,2,0.55) calc(22 * var(--u)),
+      rgba(11,10,11,0.9) calc(22 * var(--u)),
+      rgba(11,10,11,0.9) calc(40 * var(--u))
+    );
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="example" data-width="1920" data-height="1080" data-fps="25" data-rate="25" data-start="0" data-duration="16.000" data-shape="landscape">
+
+  <!-- SCENE 1: Dramatic crimson-lit stand-in + cobalt lower-third tag (0.00 - 2.80 s) -->
+  <div id="stand-in" class="clip fill" data-start="0" data-duration="2.80" data-track-index="0" style="z-index:0">
+    <div class="in">
+      <div class="blinds"></div>
+      <div class="desk"></div>
+      <div class="body"></div>
+      <div class="head"></div>
+      <div class="laptop"></div>
+    </div>
+    <div class="label">YOU, TALKING HERE</div>
+  </div>
+
+  <div id="lower-tag" class="clip fill" data-start="0.25" data-duration="2.55" data-track-index="1" style="z-index:5">
+    <div class="in fill">
+      <div class="box">Marcus Hale</div>
+      <div class="meta-cite">[1,4]</div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: Glowing Quote Pills (2.80 - 7.40 s) -->
+  <div id="pill-1" class="clip fill center pill-wrap" data-start="2.80" data-duration="2.20" data-track-index="1" style="z-index:5">
+    <div class="in fill center">
+      <div class="pill">every packet was logged</div>
+      <div class="meta-top-right">Abstract visualization</div>
+      <div class="meta-cite">[2,4,8]</div>
+    </div>
+  </div>
+
+  <div id="pill-2" class="clip fill center pill-wrap" data-start="5.00" data-duration="2.40" data-track-index="1" style="z-index:5">
+    <div class="in fill center">
+      <div class="pill">nobody checked the server</div>
+      <div class="meta-top-right">Abstract visualization</div>
+      <div class="meta-cite">[2,4,8]</div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Dossier Portrait & Node-Graph Connection (7.40 - 12.60 s) -->
+  <div id="node-scene" class="clip fill center" data-start="7.40" data-duration="5.20" data-track-index="1" style="z-index:5">
+    <div id="diagram-stage" class="in">
+      <!-- Node 0: Subject Dossier -->
+      <div class="dossier-node">
+        <div class="portrait-frame">
+          <svg viewBox="0 0 250 310" width="100%" height="100%">
+            <defs>
+              <linearGradient id="mugbg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#60656E"/>
+                <stop offset="100%" stop-color="#3E4248"/>
+              </linearGradient>
+            </defs>
+            <rect width="250" height="310" fill="url(#mugbg)"/>
+            <line x1="0" y1="80" x2="250" y2="80" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line x1="0" y1="160" x2="250" y2="160" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line x1="0" y1="240" x2="250" y2="240" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <path d="M26 310 C28 228, 72 204, 125 204 C178 204, 222 228, 224 310 Z" fill="#2A2D33"/>
+            <path d="M98 206 L125 242 L152 206" fill="#464B53"/>
+            <rect x="106" y="162" width="38" height="46" rx="14" fill="#90949C"/>
+            <ellipse cx="125" cy="116" rx="46" ry="58" fill="#B2B6BE"/>
+            <path d="M78 112 C78 52, 172 52, 172 112 C156 76, 94 76, 78 112 Z" fill="#32353B"/>
+          </svg>
+        </div>
+        <div class="portrait-name">Marcus Hale</div>
+      </div>
+
+      <!-- Connector 1 -->
+      <div class="conn-line conn-1"></div>
+
+      <!-- Node 1: Router / Proxy Icon -->
+      <div class="node-icon node-1">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          <rect x="14" y="54" width="72" height="28" rx="4" fill="none" stroke="#E8E8E8" stroke-width="3.5"/>
+          <circle cx="30" cy="68" r="3.5" fill="#E8E8E8"/>
+          <circle cx="44" cy="68" r="3.5" fill="#E8E8E8"/>
+          <line x1="68" y1="54" x2="68" y2="26" stroke="#E8E8E8" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M54 32 A 20 20 0 0 1 82 32" fill="none" stroke="#E8E8E8" stroke-width="3" stroke-linecap="round"/>
+          <path d="M46 22 A 30 30 0 0 1 90 22" fill="none" stroke="#E8E8E8" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Connector 2 -->
+      <div class="conn-line conn-2"></div>
+
+      <!-- Node 2: Terminal / Packet Counter Icon -->
+      <div class="node-icon node-2">
+        <svg viewBox="0 0 100 100" width="88%" height="88%">
+          <rect x="12" y="16" width="76" height="62" rx="4" fill="none" stroke="#E8E8E8" stroke-width="3.5"/>
+          <polyline points="28,38 42,48 28,58" fill="none" stroke="#E8E8E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="48" y1="58" x2="68" y2="58" stroke="#E8E8E8" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div class="pkts-badge"><span class="pkts-num">0</span> pkts</div>
+      </div>
+
+      <!-- Connector 3 (L-shape down to Globe) -->
+      <svg class="conn-3-svg" viewBox="0 0 120 340">
+        <path class="conn-3-path" d="M 0 0 L 84 0 L 84 328 L -4 328" fill="none" stroke="#BFBDBD" stroke-width="2" stroke-dasharray="520" stroke-dashoffset="520"/>
+      </svg>
+
+      <!-- Node 3: Globe Icon -->
+      <div class="node-icon node-3">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#E8E8E8" stroke-width="3"/>
+          <ellipse cx="50" cy="50" rx="18" ry="38" fill="none" stroke="#E8E8E8" stroke-width="2.5"/>
+          <line x1="12" y1="50" x2="88" y2="50" stroke="#E8E8E8" stroke-width="2.5"/>
+          <path d="M18 32 Q50 40 82 32" fill="none" stroke="#E8E8E8" stroke-width="2"/>
+          <path d="M18 68 Q50 60 82 68" fill="none" stroke="#E8E8E8" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- Red-bordered URL target revealed beside Globe -->
+      <div class="mini-url-box">relay-409.local</div>
+    </div>
+    <div class="meta-cite" style="z-index:2">[4,9]</div>
+  </div>
+
+  <!-- SCENE 4A: Red-boxed URL + Pointer Click (12.60 - 14.15 s) -->
+  <div id="url-hero" class="clip fill center" data-start="12.60" data-duration="1.55" data-track-index="1" style="z-index:5">
+    <div class="in fill center">
+      <div class="hero-url-box">relay-<span class="redact">409</span>.local</div>
+      <div id="cursor-wrap">
+        <svg viewBox="0 0 40 48" width="44" height="52">
+          <polygon points="4,2 4,38 14,29 22,45 28,42 20,26 33,26" fill="#FFFFFF" stroke="#0B0A0B" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="meta-cite">[4,9]</div>
+    </div>
+  </div>
+
+  <!-- Brief glitch flash transition (14.00 - 14.18 s) -->
+  <div id="glitch-flash" class="clip fill" data-start="14.00" data-duration="0.18" data-track-index="3" style="z-index:12">
+    <div class="in fill"></div>
+  </div>
+
+  <!-- SCENE 4B: Browser Window Cut (14.15 - 16.00 s) -->
+  <div id="browser-scene" class="clip fill center" data-start="14.15" data-duration="1.85" data-track-index="1" style="z-index:5">
+    <div class="in browser-win">
+      <div class="b-tabs">
+        <div class="b-tab"><span>Relay Monitor</span><span style="color:#5F6368">×</span></div>
+        <div class="b-plus">+</div>
+      </div>
+      <div class="b-addr-bar">
+        <div class="b-back">←</div>
+        <div class="b-omnibox"><span class="b-info-dot">i</span><span>relay-409.local</span></div>
+      </div>
+      <div class="b-site-nav">
+        <div class="b-brand">Relay Monitor</div>
+        <div class="b-nav-item">PACKETS</div>
+        <div class="b-nav-item">NODES</div>
+        <div class="b-nav-item">LOGS</div>
+      </div>
+      <div class="b-site-body">
+        <div class="b-panel">
+          <div class="b-panel-title">Active Capture · Node 409</div>
+          <div class="b-row"><span>02:14:08 UTC</span><span>10.84.19.22 → relay-409.local</span><span class="tag-red">UNENCRYPTED</span></div>
+          <div class="b-row"><span>02:14:11 UTC</span><span>10.84.19.47 → relay-409.local</span><span class="tag-red">CAPTURED</span></div>
+          <div class="b-row"><span>02:14:19 UTC</span><span>10.84.20.03 → relay-409.local</span><span>FORWARDED</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="meta-cite" style="z-index:8">[4,9]</div>
+  </div>
+
+  <!-- Subtle CRT scanlines on top of all scenes -->
+  <div id="crt" class="clip fill scanlines" data-start="0" data-duration="16.000" data-track-index="4" style="z-index:20">
+    <div class="in fill"></div>
+  </div>
+
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  function count(sel, from, to, at, dur, fmt = (v) => Math.round(v).toLocaleString('en-US'), ease = 'power2.out') {
+    const el = document.querySelector(sel), s = { v: from };
+    el.textContent = fmt(from);
+    tl.fromTo(s, { v: from }, { v: to, duration: dur, ease, onUpdate: () => { el.textContent = fmt(s.v); } }, at);
+  }
+
+  // Scene 1: Crimson stand-in slow push-in + lower-third glitch reveal
+  tl.fromTo('#stand-in .in', { scale: 1.0 }, { scale: 1.06, duration: 2.8, ease: 'none' }, 0);
+  tl.fromTo('#lower-tag .box',
+    { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
+    { clipPath: 'inset(0 0% 0 0)', opacity: 1, duration: 0.42, ease: 'steps(6)' },
+    0.25
+  );
+
+  // Scene 2: Glowing quote pills (fast snap-in + slow scale & tilt drift)
+  tl.fromTo('#pill-1 .pill',
+    { scale: 0.90, y: 36, rotation: -2.2, opacity: 0 },
+    { scale: 1.0, y: 0, rotation: -1.1, opacity: 1, duration: 0.22, ease: 'power3.out' },
+    2.80
+  );
+  tl.to('#pill-1 .pill', { scale: 1.08, rotation: 0.5, duration: 1.98, ease: 'none' }, 3.02);
+
+  tl.fromTo('#pill-2 .pill',
+    { scale: 0.92, y: 30, rotation: 1.8, opacity: 0 },
+    { scale: 1.0, y: 0, rotation: 0.9, opacity: 1, duration: 0.20, ease: 'power3.out' },
+    5.00
+  );
+  tl.to('#pill-2 .pill', { scale: 1.08, rotation: -0.6, duration: 2.20, ease: 'none' }, 5.20);
+
+  // Scene 3: Dossier card + step-by-step node-graph
+  // Start centered on Node 0 (offset stage slightly right so Node 0 sits dead-center)
+  tl.set('#diagram-stage', { x: 55, y: 0 }, 7.40);
+
+  // Node 0 glitch reveal
+  tl.fromTo('.portrait-frame',
+    { clipPath: 'inset(100% 0 0 0)', opacity: 0.2 },
+    { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.28, ease: 'steps(5)' },
+    7.40
+  );
+  tl.fromTo('.portrait-name',
+    { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
+    { clipPath: 'inset(0 0% 0 0)', opacity: 1, duration: 0.36, ease: 'steps(6)' },
+    7.56
+  );
+
+  // Connector 1 + Node 1 (Router) + camera shift left
+  tl.fromTo('.conn-1', { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: 'power2.out' }, 8.15);
+  tl.to('#diagram-stage', { x: -120, duration: 0.52, ease: 'power2.inOut' }, 8.15);
+  tl.fromTo('.node-1',
+    { opacity: 0, scale: 0.86, filter: 'drop-shadow(-8px 0 #EF411A) drop-shadow(8px 0 #3E5DE6)' },
+    { opacity: 1, scale: 1.0, filter: 'drop-shadow(0px 0 transparent)', duration: 0.38, ease: 'steps(5)' },
+    8.45
+  );
+
+  // Connector 2 + Node 2 (Terminal + live packet counter) + camera shift left
+  tl.fromTo('.conn-2', { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: 'power2.out' }, 9.10);
+  tl.to('#diagram-stage', { x: -295, duration: 0.52, ease: 'power2.inOut' }, 9.10);
+  tl.fromTo('.node-2',
+    { opacity: 0, scale: 0.86, filter: 'drop-shadow(-8px 0 #EF411A) drop-shadow(8px 0 #3E5DE6)' },
+    { opacity: 1, scale: 1.0, filter: 'drop-shadow(0px 0 transparent)', duration: 0.38, ease: 'steps(5)' },
+    9.40
+  );
+  count('.pkts-num', 0, 14280, 9.50, 1.05);
+
+  // Connector 3 drop down + shift up + Node 3 (Globe) + mini red URL box
+  tl.to('#diagram-stage', { x: -295, y: -135, duration: 0.55, ease: 'power2.inOut' }, 10.45);
+  tl.to('.conn-3-path', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, 10.65);
+  tl.fromTo('.node-3',
+    { opacity: 0, scale: 0.86, filter: 'drop-shadow(-8px 0 #EF411A) drop-shadow(8px 0 #3E5DE6)' },
+    { opacity: 1, scale: 1.0, filter: 'drop-shadow(0px 0 transparent)', duration: 0.38, ease: 'steps(5)' },
+    11.00
+  );
+  tl.fromTo('.mini-url-box',
+    { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
+    { clipPath: 'inset(0 0% 0 0)', opacity: 1, duration: 0.40, ease: 'steps(6)' },
+    11.45
+  );
+
+  // Scene 4A: Hero red URL box + pointer cursor glide & click
+  tl.fromTo('.hero-url-box',
+    { clipPath: 'inset(0 40% 0 40%)', opacity: 0 },
+    { clipPath: 'inset(0 0% 0 0%)', opacity: 1, duration: 0.30, ease: 'steps(5)' },
+    12.60
+  );
+  tl.fromTo('#cursor-wrap',
+    { x: 260, y: 220, opacity: 0 },
+    { x: 18, y: 8, opacity: 1, duration: 0.50, ease: 'power2.out' },
+    12.95
+  );
+  tl.to('#cursor-wrap', { scale: 0.82, duration: 0.09, ease: 'power2.in' }, 13.75);
+  tl.to('#cursor-wrap', { scale: 1.0, duration: 0.10, ease: 'power2.out' }, 13.84);
+
+  // Glitch flash + Scene 4B Browser window cut (macro close-up on tab/omnibox, easing out cleanly to full view)
+  tl.fromTo('#glitch-flash .in', { opacity: 0.9 }, { opacity: 0.25, duration: 0.16, ease: 'steps(3)' }, 14.00);
+  tl.fromTo('#browser-scene .browser-win',
+    { scale: 1.48, transformOrigin: '0% 0%' },
+    { scale: 1.0, transformOrigin: '0% 0%', duration: 1.80, ease: 'power2.out' },
+    14.15
+  );
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['example'] = tl;
+</script>
+</body>
+</html>

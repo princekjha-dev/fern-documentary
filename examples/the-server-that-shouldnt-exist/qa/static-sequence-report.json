@@ -1,0 +1,6 @@
+{
+  "thresholdSsim": 0.996,
+  "maxHoldSec": 2.5,
+  "nearStaticSequenceCount": 0,
+  "nearStaticSequences": []
+}

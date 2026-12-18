@@ -1,0 +1,1345 @@
+{
+  "title": "The Server That Shouldn't Exist",
+  "totalDuration": 84.682,
+  "fps": 25,
+  "chunks": [
+    {
+      "index": 0,
+      "start": 0.402,
+      "end": 14.852,
+      "shots": [
+        {
+          "id": "shot-001",
+          "chapter": "Chapter 1: Cold Open",
+          "beatType": "cold_open",
+          "start": 0.402,
+          "end": 5.946,
+          "environment": "dark-computer-workstation",
+          "cameraSlot": "workstation-alert-closeup",
+          "lighting": null,
+          "character": {
+            "role": "operator",
+            "action": "type",
+            "pos": [
+              0.16,
+              0,
+              0.26
+            ],
+            "rotY": 3.141592653589793
+          },
+          "camera": {
+            "mode": "dollyOut",
+            "from": [
+              -0.46,
+              1.19,
+              -0.15
+            ],
+            "to": [
+              -1.32,
+              1.54,
+              1.38
+            ],
+            "lookAt": [
+              -0.3,
+              1.14,
+              -0.78
+            ],
+            "fov": 36
+          },
+          "overlays": [],
+          "subtitle": "At 2:14 a.m., a silent alert triggered inside a municipal transit office.",
+          "sourceRef": null,
+          "transition": "dipToBlack",
+          "visualPurpose": "cold_open: Chapter 1: Cold Open",
+          "isIntentionalCallback": false
+        },
+        {
+          "id": "shot-002",
+          "chapter": "Chapter 1: Cold Open",
+          "beatType": "cold_open",
+          "start": 5.946,
+          "end": 9.905,
+          "environment": "underground-server-facility",
+          "cameraSlot": "server-meter-closeup",
+          "lighting": null,
+          "character": null,
+          "camera": {
+            "mode": "dollyIn",
+            "from": [
+              -0.25,
+              1.5,
+              -5.25
+            ],
+            "to": [
+              -0.72,
+              1.48,
+              -5.75
+            ],
+            "lookAt": [
+              -1.55,
+              1.46,
+              -6
+            ],
+            "fov": 34
+          },
+          "overlays": [
+            {
+              "type": "quoteCapsule",
+              "text": "an unknown machine had just come online inside a sealed basement"
+            }
+          ],
+          "subtitle": "An unknown machine had just come online inside a sealed basement.",
+          "sourceRef": "SIMULATED RECONSTRUCTION",
+          "transition": "hardCut",
+          "visualPurpose": "cold_open: Chapter 1: Cold Open",
+          "isIntentionalCallback": false
+        },
+        {
+          "id": "shot-003",
+          "chapter": "Chapter 1: Cold Open",
+          "beatType": "stakes",
+          "start": 9.905,
+          "end": 14.852,
+          "environment": "exterior-transit-building",
+          "cameraSlot": "exterior-establishing",
+          "lighting": null,
+          "character": null,
+          "camera": {
+            "mode": "dollyIn",
+            "from": [
+              -7.2,
+              3,
+              13.5
+            ],
+            "to": [
+              -3.4,
+              2.5,
+              8.2
+            ],
+            "lookAt": [
+              0,
+              3,
+              -7.2
+            ],
+            "fov": 38
+          },
+          "overlays": [
+            {
+              "type": "buildingCutaway"
+            }
+          ],
+          "subtitle": "According to every city blueprint, that room had been empty for seven years.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "stakes: Chapter 1: Cold Open",
+          "isIntentionalCallback": false
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 14.852,
+      "end": 27.848,
+      "shots": [
+        {
+          "id": "shot-004",
+          "chapter": "Chapter 2: Inside the Server Vault",
+          "beatType": "mystery",
+          "start": 14.852,
+          "end": 20.525,
+          "environment": "underground-corridor",
+          "cameraSlot": "corridor-door-entry",
+          "lighting": null,
+          "character": {
+            "role": "engineer",
+            "action": "openDoor",
+            "pos": [
+              0,
+              0,
+              0.15
+            ],
+            "rotY": 3.141592653589793
+          },
+          "camera": {
+            "mode": "track",
+            "from": [
+              -0.85,
+              1.45,
+              1.8
+            ],
+            "to": [
+              -0.45,
+              1.45,
+              -1.6
+            ],
+            "lookAt": [
+              0.1,
+              1.35,
+              -12
+            ],
+            "fov": 38
+          },
+          "overlays": [],
+          "subtitle": "Beneath the main concourse, an engineer followed an unlabeled fiber line into Sublevel B2.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "mystery: Chapter 2: Inside the Server Vault",
+          "isIntentionalCallback": false
+        },
+        {
+          "id": "shot-005",
+          "chapter": "Chapter 2: Inside the Server Vault",
+          "beatType": "mystery",
+          "start": 20.525,
+          "end": 27.848,
+          "environment": "underground-server-facility",
+          "cameraSlot": "server-switch-macro",
+          "lighting": null,
+          "character": null,
+          "camera": {
+            "mode": "dollyIn",
+            "from": [
+              0.45,
+              1.58,
+              -4.15
+            ],
+            "to": [
+              0.82,
+              1.5,
+              -5.15
+            ],
+            "lookAt": [
+              1.55,
+              1.45,
+              -6.35
+            ],
+            "fov": 34
+          },
+          "overlays": [
+            {
+              "type": "animatedStat",
+              "value": 14280,
+              "label": "PACKETS CAPTURED / HR"
+            }
+          ],
+          "subtitle": "Rack fourteen was drawing four kilowatts of power and routing 14,280 encrypted packets every hour.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "mystery: Chapter 2: Inside the Server Vault",
+          "isIntentionalCallback": false
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 27.848,
+      "end": 40.461,
+      "shots": [
+        {
+          "id": "shot-006",
+          "chapter": "Chapter 2: Inside the Server Vault",
+          "beatType": "investigation",
+          "start": 27.848,
+          "end": 33.823,
+          "environment": "underground-server-facility",
+          "cameraSlot": "server-cables-macro",
+          "lighting": null,
+          "character": null,
+          "camera": {
+            "mode": "orbit",
+            "from": [
+              0.25,
+              1.85,
+              -4.8
+            ],
+            "to": [
+              0.55,
+              1.78,
+              -5.8
+            ],
+            "lookAt": [
+              1.55,
+              1.75,
+              -6.4
+            ],
+            "fov": 32
+          },
+          "overlays": [
+            {
+              "type": "evidenceComparison"
+            }
+          ],
+          "subtitle": "Official maintenance ledgers listed zero active servers, yet the hardware was running hot.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "investigation: Chapter 2: Inside the Server Vault",
+          "isIntentionalCallback": false
+        },
+        {
+          "id": "shot-007",
+          "chapter": "Chapter 3: The Dossier & Trail",
+          "beatType": "investigation",
+          "start": 33.823,
+          "end": 40.461,
+          "environment": "criminal-investigation-room",
+          "cameraSlot": "investigation-corkboard",
+          "lighting": null,
+          "character": {
+            "role": "investigator",
+            "action": "lookAround",
+            "pos": [
+              0.3,
+              0,
+              0.25
+            ],
+            "rotY": 2.8415926535897933
+          },
+          "camera": {
+            "mode": "rackFocus",
+            "from": [
+              -1.1,
+              1.55,
+              2.2
+            ],
+            "to": [
+              0.1,
+              1.65,
+              0.8
+            ],
+            "lookAt": [
+              0,
+              1.85,
+              -2.6
+            ],
+            "fov": 36
+          },
+          "overlays": [
+            {
+              "type": "dossierPortrait",
+              "name": "Marcus Hale"
+            }
+          ],
+          "subtitle": "Lease records pointed to a single contractor hired during the 2019 station retrofit: Marcus Hale.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "investigation: Chapter 3: The Dossier & Trail",
+          "isIntentionalCallback": false
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 40.461,
+      "end": 52.557,
+      "shots": [
+        {
+          "id": "shot-008",
+          "chapter": "Chapter 3: The Dossier & Trail",
+          "beatType": "discovery",
+          "start": 40.461,
+          "end": 46.67,
+          "environment": "dark-computer-workstation",
+          "cameraSlot": "workstation-wide",
+          "lighting": null,
+          "character": {
+            "role": "operator",
+            "action": "type",
+            "pos": [
+              0.16,
+              0,
+              0.26
+            ],
+            "rotY": 3.141592653589793
+          },
+          "camera": {
+            "mode": "dollyIn",
+            "from": [
+              1.65,
+              1.55,
+              2.25
+            ],
+            "to": [
+              0.85,
+              1.42,
+              1.15
+            ],
+            "lookAt": [
+              -0.1,
+              1.1,
+              -0.6
+            ],
+            "fov": 40
+          },
+          "overlays": [
+            {
+              "type": "investigationGraph"
+            }
+          ],
+          "subtitle": "Packet headers revealed traffic jumping from his terminal through an internal proxy straight to an unregistered node.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "discovery: Chapter 3: The Dossier & Trail",
+          "isIntentionalCallback": false
+        },
+        {
+          "id": "shot-009",
+          "chapter": "Chapter 3: The Dossier & Trail",
+          "beatType": "revelation",
+          "start": 46.67,
+          "end": 52.557,
+          "environment": "dark-computer-workstation",
+          "cameraSlot": "workstation-wide",
+          "lighting": null,
+          "character": {
+            "role": "operator",
+            "action": "type",
+            "pos": [
+              0.16,
+              0,
+              0.26
+            ],
+            "rotY": 3.141592653589793
+          },
+          "camera": {
+            "mode": "dollyIn",
+            "from": [
+              1.65,
+              1.55,
+              2.25
+            ],
+            "to": [
+              0.85,
+              1.42,
+              1.15
+            ],
+            "lookAt": [
+              -0.1,
+              1.1,
+              -0.6
+            ],
+            "fov": 40
+          },
+          "overlays": [
+            {
+              "type": "redUrlBox",
+              "url": "relay-409.local"
+            }
+          ],
+          "subtitle": "Every intercepted credential resolved to one local address: relay-409.local.",
+          "sourceRef": null,
+          "transition": "glitchFlash",
+          "visualPurpose": "revelation: Chapter 3: The Dossier & Trail",
+          "isIntentionalCallback": false
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 52.557,
+      "end": 65.234,
+      "shots": [
+        {
+          "id": "shot-010",
+          "chapter": "Chapter 3: The Dossier & Trail",
+          "beatType": "resolution",
+          "start": 52.557,
+          "end": 58.596,
+          "environment": "dark-computer-workstation",
+          "cameraSlot": null,
+          "lighting": null,
+          "character": {
+            "role": "operator",
+            "action": "type",
+            "pos": [
+              0.16,
+              0,
+              0.26
+            ],
+            "rotY": 3.141592653589793
+          },
+          "camera": {
+            "mode": "foregroundOcclusion",
+            "from": [
+              -1.38,
+              1.58,
+              1.48
+            ],
+            "to": [
+              -1.12,
+              1.52,
+              1.06
+            ],
+            "lookAt": [
+              -0.12,
+              1.12,
+              -0.75
+            ],
+            "fov": 40
+          },
+          "overlays": [
+            {
+              "type": "browserReconstruction",
+              "url": "relay-409.local"
+            }
+          ],
+          "subtitle": "When investigators opened the interface, live commuter logins were still streaming across the log.",
+          "sourceRef": "SIMULATED RECONSTRUCTION",
+          "transition": "glitchFlash",
+          "visualPurpose": "resolution: Chapter 3: The Dossier & Trail",
+          "isIntentionalCallback": false
+        },
+        {
+          "id": "shot-011",
+          "chapter": "Chapter 4: Geographic Trace & Evidence",
+          "beatType": "technical",
+          "start": 58.596,
+          "end": 65.234,
+          "environment": "geographic-map-env",
+          "cameraSlot": "map-overhead",
+          "lighting": null,
+          "character": null,
+          "camera": {
+            "mode": "overhead",
+            "from": [
+              0.4,
+              5.2,
+              6.2
+            ],
+            "to": [
+              -0.4,
+              3.2,
+              3.8
+            ],
+            "lookAt": [
+              0.2,
+              0.35,
+              0
+            ],
+            "heightFrom": 7.4,
+            "heightTo": 5,
+            "fov": 35
+          },
+          "overlays": [
+            {
+              "type": "geoInvestigation",
+              "title": "MUNICIPAL RELAY CORRIDOR"
+            }
+          ],
+          "subtitle": "Signal telemetry mapped the mirror uplink across three downtown relay stations before terminating near the harbor.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "technical: Chapter 4: Geographic Trace & Evidence",
+          "isIntentionalCallback": false
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 65.234,
+      "end": 78.318,
+      "shots": [
+        {
+          "id": "shot-012",
+          "chapter": "Chapter 4: Geographic Trace & Evidence",
+          "beatType": "discovery",
+          "start": 65.234,
+          "end": 72.88,
+          "environment": "security-control-room",
+          "cameraSlot": "security-console",
+          "lighting": null,
+          "character": {
+            "role": "operator",
+            "action": "interactComputer",
+            "pos": [
+              0,
+              0,
+              -0.32
+            ],
+            "rotY": 3.141592653589793
+          },
+          "camera": {
+            "mode": "overShoulder",
+            "from": [
+              -1.2,
+              1.5,
+              1.6
+            ],
+            "to": [
+              0.3,
+              1.45,
+              0.5
+            ],
+            "lookAt": [
+              0,
+              1.55,
+              -2.3
+            ],
+            "fov": 36
+          },
+          "overlays": [
+            {
+              "type": "documentRedaction"
+            }
+          ],
+          "subtitle": "Declassified audit sheets showed the bypass port had been left open intentionally after the 2019 handover.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "discovery: Chapter 4: Geographic Trace & Evidence",
+          "isIntentionalCallback": false
+        },
+        {
+          "id": "shot-013",
+          "chapter": "Chapter 5: Unanswered Ending",
+          "beatType": "discovery",
+          "start": 72.88,
+          "end": 78.318,
+          "environment": "underground-server-facility",
+          "cameraSlot": "server-empty-bay",
+          "lighting": null,
+          "character": null,
+          "camera": {
+            "mode": "macroCloseUp",
+            "from": [
+              0.05,
+              1.48,
+              -5.05
+            ],
+            "to": [
+              0.42,
+              1.36,
+              -5.68
+            ],
+            "lookAt": [
+              1.72,
+              1.25,
+              -6.4
+            ],
+            "fov": 36
+          },
+          "overlays": [
+            {
+              "type": "emptyDriveBay"
+            }
+          ],
+          "subtitle": "By dawn, the drives were wiped clean, and the contractor had vanished without a trace.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "discovery: Chapter 5: Unanswered Ending",
+          "isIntentionalCallback": false
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 78.318,
+      "end": 84.682,
+      "shots": [
+        {
+          "id": "shot-014",
+          "chapter": "Chapter 5: Unanswered Ending",
+          "beatType": "resolution",
+          "start": 78.318,
+          "end": 84.682,
+          "environment": "city-street-night",
+          "cameraSlot": "city-street-dolly-out",
+          "lighting": null,
+          "character": null,
+          "camera": {
+            "mode": "dollyOut",
+            "from": [
+              0.8,
+              1.55,
+              -1.8
+            ],
+            "to": [
+              -0.9,
+              2.45,
+              6.2
+            ],
+            "lookAt": [
+              0,
+              1.8,
+              -11.5
+            ],
+            "fov": 40
+          },
+          "overlays": [],
+          "subtitle": "Someone built a ghost server inside the city's core, and nobody knows how many others are still running.",
+          "sourceRef": null,
+          "transition": "hardCut",
+          "visualPurpose": "resolution: Chapter 5: Unanswered Ending",
+          "isIntentionalCallback": false
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-001",
+      "chapter": "Chapter 1: Cold Open",
+      "beatType": "cold_open",
+      "start": 0.402,
+      "end": 5.946,
+      "environment": "dark-computer-workstation",
+      "cameraSlot": "workstation-alert-closeup",
+      "lighting": null,
+      "character": {
+        "role": "operator",
+        "action": "type",
+        "pos": [
+          0.16,
+          0,
+          0.26
+        ],
+        "rotY": 3.141592653589793
+      },
+      "camera": {
+        "mode": "dollyOut",
+        "from": [
+          -0.46,
+          1.19,
+          -0.15
+        ],
+        "to": [
+          -1.32,
+          1.54,
+          1.38
+        ],
+        "lookAt": [
+          -0.3,
+          1.14,
+          -0.78
+        ],
+        "fov": 36
+      },
+      "overlays": [],
+      "subtitle": "At 2:14 a.m., a silent alert triggered inside a municipal transit office.",
+      "sourceRef": null,
+      "transition": "dipToBlack",
+      "visualPurpose": "cold_open: Chapter 1: Cold Open",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-002",
+      "chapter": "Chapter 1: Cold Open",
+      "beatType": "cold_open",
+      "start": 5.946,
+      "end": 9.905,
+      "environment": "underground-server-facility",
+      "cameraSlot": "server-meter-closeup",
+      "lighting": null,
+      "character": null,
+      "camera": {
+        "mode": "dollyIn",
+        "from": [
+          -0.25,
+          1.5,
+          -5.25
+        ],
+        "to": [
+          -0.72,
+          1.48,
+          -5.75
+        ],
+        "lookAt": [
+          -1.55,
+          1.46,
+          -6
+        ],
+        "fov": 34
+      },
+      "overlays": [
+        {
+          "type": "quoteCapsule",
+          "text": "an unknown machine had just come online inside a sealed basement"
+        }
+      ],
+      "subtitle": "An unknown machine had just come online inside a sealed basement.",
+      "sourceRef": "SIMULATED RECONSTRUCTION",
+      "transition": "hardCut",
+      "visualPurpose": "cold_open: Chapter 1: Cold Open",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-003",
+      "chapter": "Chapter 1: Cold Open",
+      "beatType": "stakes",
+      "start": 9.905,
+      "end": 14.852,
+      "environment": "exterior-transit-building",
+      "cameraSlot": "exterior-establishing",
+      "lighting": null,
+      "character": null,
+      "camera": {
+        "mode": "dollyIn",
+        "from": [
+          -7.2,
+          3,
+          13.5
+        ],
+        "to": [
+          -3.4,
+          2.5,
+          8.2
+        ],
+        "lookAt": [
+          0,
+          3,
+          -7.2
+        ],
+        "fov": 38
+      },
+      "overlays": [
+        {
+          "type": "buildingCutaway"
+        }
+      ],
+      "subtitle": "According to every city blueprint, that room had been empty for seven years.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "stakes: Chapter 1: Cold Open",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-004",
+      "chapter": "Chapter 2: Inside the Server Vault",
+      "beatType": "mystery",
+      "start": 14.852,
+      "end": 20.525,
+      "environment": "underground-corridor",
+      "cameraSlot": "corridor-door-entry",
+      "lighting": null,
+      "character": {
+        "role": "engineer",
+        "action": "openDoor",
+        "pos": [
+          0,
+          0,
+          0.15
+        ],
+        "rotY": 3.141592653589793
+      },
+      "camera": {
+        "mode": "track",
+        "from": [
+          -0.85,
+          1.45,
+          1.8
+        ],
+        "to": [
+          -0.45,
+          1.45,
+          -1.6
+        ],
+        "lookAt": [
+          0.1,
+          1.35,
+          -12
+        ],
+        "fov": 38
+      },
+      "overlays": [],
+      "subtitle": "Beneath the main concourse, an engineer followed an unlabeled fiber line into Sublevel B2.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "mystery: Chapter 2: Inside the Server Vault",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-005",
+      "chapter": "Chapter 2: Inside the Server Vault",
+      "beatType": "mystery",
+      "start": 20.525,
+      "end": 27.848,
+      "environment": "underground-server-facility",
+      "cameraSlot": "server-switch-macro",
+      "lighting": null,
+      "character": null,
+      "camera": {
+        "mode": "dollyIn",
+        "from": [
+          0.45,
+          1.58,
+          -4.15
+        ],
+        "to": [
+          0.82,
+          1.5,
+          -5.15
+        ],
+        "lookAt": [
+          1.55,
+          1.45,
+          -6.35
+        ],
+        "fov": 34
+      },
+      "overlays": [
+        {
+          "type": "animatedStat",
+          "value": 14280,
+          "label": "PACKETS CAPTURED / HR"
+        }
+      ],
+      "subtitle": "Rack fourteen was drawing four kilowatts of power and routing 14,280 encrypted packets every hour.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "mystery: Chapter 2: Inside the Server Vault",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-006",
+      "chapter": "Chapter 2: Inside the Server Vault",
+      "beatType": "investigation",
+      "start": 27.848,
+      "end": 33.823,
+      "environment": "underground-server-facility",
+      "cameraSlot": "server-cables-macro",
+      "lighting": null,
+      "character": null,
+      "camera": {
+        "mode": "orbit",
+        "from": [
+          0.25,
+          1.85,
+          -4.8
+        ],
+        "to": [
+          0.55,
+          1.78,
+          -5.8
+        ],
+        "lookAt": [
+          1.55,
+          1.75,
+          -6.4
+        ],
+        "fov": 32
+      },
+      "overlays": [
+        {
+          "type": "evidenceComparison"
+        }
+      ],
+      "subtitle": "Official maintenance ledgers listed zero active servers, yet the hardware was running hot.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "investigation: Chapter 2: Inside the Server Vault",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-007",
+      "chapter": "Chapter 3: The Dossier & Trail",
+      "beatType": "investigation",
+      "start": 33.823,
+      "end": 40.461,
+      "environment": "criminal-investigation-room",
+      "cameraSlot": "investigation-corkboard",
+      "lighting": null,
+      "character": {
+        "role": "investigator",
+        "action": "lookAround",
+        "pos": [
+          0.3,
+          0,
+          0.25
+        ],
+        "rotY": 2.8415926535897933
+      },
+      "camera": {
+        "mode": "rackFocus",
+        "from": [
+          -1.1,
+          1.55,
+          2.2
+        ],
+        "to": [
+          0.1,
+          1.65,
+          0.8
+        ],
+        "lookAt": [
+          0,
+          1.85,
+          -2.6
+        ],
+        "fov": 36
+      },
+      "overlays": [
+        {
+          "type": "dossierPortrait",
+          "name": "Marcus Hale"
+        }
+      ],
+      "subtitle": "Lease records pointed to a single contractor hired during the 2019 station retrofit: Marcus Hale.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "investigation: Chapter 3: The Dossier & Trail",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-008",
+      "chapter": "Chapter 3: The Dossier & Trail",
+      "beatType": "discovery",
+      "start": 40.461,
+      "end": 46.67,
+      "environment": "dark-computer-workstation",
+      "cameraSlot": "workstation-wide",
+      "lighting": null,
+      "character": {
+        "role": "operator",
+        "action": "type",
+        "pos": [
+          0.16,
+          0,
+          0.26
+        ],
+        "rotY": 3.141592653589793
+      },
+      "camera": {
+        "mode": "dollyIn",
+        "from": [
+          1.65,
+          1.55,
+          2.25
+        ],
+        "to": [
+          0.85,
+          1.42,
+          1.15
+        ],
+        "lookAt": [
+          -0.1,
+          1.1,
+          -0.6
+        ],
+        "fov": 40
+      },
+      "overlays": [
+        {
+          "type": "investigationGraph"
+        }
+      ],
+      "subtitle": "Packet headers revealed traffic jumping from his terminal through an internal proxy straight to an unregistered node.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "discovery: Chapter 3: The Dossier & Trail",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-009",
+      "chapter": "Chapter 3: The Dossier & Trail",
+      "beatType": "revelation",
+      "start": 46.67,
+      "end": 52.557,
+      "environment": "dark-computer-workstation",
+      "cameraSlot": "workstation-wide",
+      "lighting": null,
+      "character": {
+        "role": "operator",
+        "action": "type",
+        "pos": [
+          0.16,
+          0,
+          0.26
+        ],
+        "rotY": 3.141592653589793
+      },
+      "camera": {
+        "mode": "dollyIn",
+        "from": [
+          1.65,
+          1.55,
+          2.25
+        ],
+        "to": [
+          0.85,
+          1.42,
+          1.15
+        ],
+        "lookAt": [
+          -0.1,
+          1.1,
+          -0.6
+        ],
+        "fov": 40
+      },
+      "overlays": [
+        {
+          "type": "redUrlBox",
+          "url": "relay-409.local"
+        }
+      ],
+      "subtitle": "Every intercepted credential resolved to one local address: relay-409.local.",
+      "sourceRef": null,
+      "transition": "glitchFlash",
+      "visualPurpose": "revelation: Chapter 3: The Dossier & Trail",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-010",
+      "chapter": "Chapter 3: The Dossier & Trail",
+      "beatType": "resolution",
+      "start": 52.557,
+      "end": 58.596,
+      "environment": "dark-computer-workstation",
+      "cameraSlot": null,
+      "lighting": null,
+      "character": {
+        "role": "operator",
+        "action": "type",
+        "pos": [
+          0.16,
+          0,
+          0.26
+        ],
+        "rotY": 3.141592653589793
+      },
+      "camera": {
+        "mode": "foregroundOcclusion",
+        "from": [
+          -1.38,
+          1.58,
+          1.48
+        ],
+        "to": [
+          -1.12,
+          1.52,
+          1.06
+        ],
+        "lookAt": [
+          -0.12,
+          1.12,
+          -0.75
+        ],
+        "fov": 40
+      },
+      "overlays": [
+        {
+          "type": "browserReconstruction",
+          "url": "relay-409.local"
+        }
+      ],
+      "subtitle": "When investigators opened the interface, live commuter logins were still streaming across the log.",
+      "sourceRef": "SIMULATED RECONSTRUCTION",
+      "transition": "glitchFlash",
+      "visualPurpose": "resolution: Chapter 3: The Dossier & Trail",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-011",
+      "chapter": "Chapter 4: Geographic Trace & Evidence",
+      "beatType": "technical",
+      "start": 58.596,
+      "end": 65.234,
+      "environment": "geographic-map-env",
+      "cameraSlot": "map-overhead",
+      "lighting": null,
+      "character": null,
+      "camera": {
+        "mode": "overhead",
+        "from": [
+          0.4,
+          5.2,
+          6.2
+        ],
+        "to": [
+          -0.4,
+          3.2,
+          3.8
+        ],
+        "lookAt": [
+          0.2,
+          0.35,
+          0
+        ],
+        "heightFrom": 7.4,
+        "heightTo": 5,
+        "fov": 35
+      },
+      "overlays": [
+        {
+          "type": "geoInvestigation",
+          "title": "MUNICIPAL RELAY CORRIDOR"
+        }
+      ],
+      "subtitle": "Signal telemetry mapped the mirror uplink across three downtown relay stations before terminating near the harbor.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "technical: Chapter 4: Geographic Trace & Evidence",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-012",
+      "chapter": "Chapter 4: Geographic Trace & Evidence",
+      "beatType": "discovery",
+      "start": 65.234,
+      "end": 72.88,
+      "environment": "security-control-room",
+      "cameraSlot": "security-console",
+      "lighting": null,
+      "character": {
+        "role": "operator",
+        "action": "interactComputer",
+        "pos": [
+          0,
+          0,
+          -0.32
+        ],
+        "rotY": 3.141592653589793
+      },
+      "camera": {
+        "mode": "overShoulder",
+        "from": [
+          -1.2,
+          1.5,
+          1.6
+        ],
+        "to": [
+          0.3,
+          1.45,
+          0.5
+        ],
+        "lookAt": [
+          0,
+          1.55,
+          -2.3
+        ],
+        "fov": 36
+      },
+      "overlays": [
+        {
+          "type": "documentRedaction"
+        }
+      ],
+      "subtitle": "Declassified audit sheets showed the bypass port had been left open intentionally after the 2019 handover.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "discovery: Chapter 4: Geographic Trace & Evidence",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-013",
+      "chapter": "Chapter 5: Unanswered Ending",
+      "beatType": "discovery",
+      "start": 72.88,
+      "end": 78.318,
+      "environment": "underground-server-facility",
+      "cameraSlot": "server-empty-bay",
+      "lighting": null,
+      "character": null,
+      "camera": {
+        "mode": "macroCloseUp",
+        "from": [
+          0.05,
+          1.48,
+          -5.05
+        ],
+        "to": [
+          0.42,
+          1.36,
+          -5.68
+        ],
+        "lookAt": [
+          1.72,
+          1.25,
+          -6.4
+        ],
+        "fov": 36
+      },
+      "overlays": [
+        {
+          "type": "emptyDriveBay"
+        }
+      ],
+      "subtitle": "By dawn, the drives were wiped clean, and the contractor had vanished without a trace.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "discovery: Chapter 5: Unanswered Ending",
+      "isIntentionalCallback": false
+    },
+    {
+      "id": "shot-014",
+      "chapter": "Chapter 5: Unanswered Ending",
+      "beatType": "resolution",
+      "start": 78.318,
+      "end": 84.682,
+      "environment": "city-street-night",
+      "cameraSlot": "city-street-dolly-out",
+      "lighting": null,
+      "character": null,
+      "camera": {
+        "mode": "dollyOut",
+        "from": [
+          0.8,
+          1.55,
+          -1.8
+        ],
+        "to": [
+          -0.9,
+          2.45,
+          6.2
+        ],
+        "lookAt": [
+          0,
+          1.8,
+          -11.5
+        ],
+        "fov": 40
+      },
+      "overlays": [],
+      "subtitle": "Someone built a ghost server inside the city's core, and nobody knows how many others are still running.",
+      "sourceRef": null,
+      "transition": "hardCut",
+      "visualPurpose": "resolution: Chapter 5: Unanswered Ending",
+      "isIntentionalCallback": false
+    }
+  ],
+  "sfxCues": [
+    {
+      "t": 0.602,
+      "kind": "typing_mech",
+      "gain": 0.32
+    },
+    {
+      "t": 15.152,
+      "kind": "door_heavy",
+      "gain": 0.42
+    },
+    {
+      "t": 40.661,
+      "kind": "typing_mech",
+      "gain": 0.32
+    },
+    {
+      "t": 46.67,
+      "kind": "shutter_cut",
+      "gain": 0.38
+    },
+    {
+      "t": 46.72,
+      "kind": "tension_impact",
+      "gain": 0.5
+    },
+    {
+      "t": 46.87,
+      "kind": "typing_mech",
+      "gain": 0.32
+    },
+    {
+      "t": 52.107,
+      "kind": "mouse_click",
+      "gain": 0.5
+    },
+    {
+      "t": 52.557,
+      "kind": "shutter_cut",
+      "gain": 0.38
+    },
+    {
+      "t": 52.757,
+      "kind": "typing_mech",
+      "gain": 0.32
+    }
+  ]
+}
