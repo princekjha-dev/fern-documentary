@@ -4,7 +4,7 @@
 
 Author: **Prince Kumar Jha** ([https://github.com/princekjha-dev](https://github.com/princekjha-dev))
 
-![Demonstration QA Contact Sheet](examples/the-server-that-shouldnt-exist/qa/qa-contact-sheet.jpg)
+https://github.com/user-attachments/assets/4c68f070-cdd5-4ed3-9f0c-eb8f1877433e
 
 ## Table of Contents
 
@@ -89,6 +89,8 @@ A project directory requires:
 ## Example Project
 
 `examples/the-server-that-shouldnt-exist/` contains an original 84-second demonstration documentary (*"The Server That Shouldn't Exist"*), including its script, neural voiceover, aligned SRT, shot registry, asset registry, QA reports, three thumbnail concepts, and YouTube launch checklist.
+
+![Demonstration QA Contact Sheet](examples/the-server-that-shouldnt-exist/qa/qa-contact-sheet.jpg)
 
 ## Configuration Options
 
